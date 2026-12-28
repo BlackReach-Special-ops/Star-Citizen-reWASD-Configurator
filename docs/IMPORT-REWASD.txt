@@ -1,0 +1,86 @@
+STAR CITIZEN reWASD CONFIGURATOR
+Steam Controller (2026) — profile v0.6 / instruction pack v0.6.1
+
+REQUIREMENTS
+- Windows PC, Star Citizen, Steam Controller (2026).
+- The full reWASD application and a licence with the mapping features this configuration uses.
+  Official download: https://www.rewasd.com/
+- reWASD 9.5 introduced support for the 2026 Steam Controller. This profile was
+  authored in the 9.6.0 format: use 9.6.0 or a later compatible release.
+  We have not independently validated all licence tiers or older versions.
+- No HOSAS software or Star Citizen XML is required.
+
+1. PREPARE
+Close Star Citizen. Connect your Steam Controller via USB, Bluetooth or its
+wireless dongle. Open reWASD and confirm the physical controller is recognised.
+Select the Steam Controller from the devices in the lower-left area of reWASD.
+If several devices appear, use reWASD's device identification/rumble feature
+and check the physical controller. Do not select or group your VKB sticks,
+keyboard or other devices for this configuration.
+Keep your existing profiles and note your previous active configuration.
+
+2. IMPORT THE FILE
+Extract ALL files from the release ZIP into a normal folder (not inside the ZIP).
+In Windows File Explorer, double-click SC5-SteamController-v0.6.rewasd.
+The reWASD importer should open.
+Optional: Run Setup.cmd instead. It makes a separate local copy, then offers
+to open the same importer. It does not install reWASD itself.
+If double-clicking fails, check that reWASD is installed and that Windows opens
+.rewasd files with it. Use Windows Open with > reWASD if offered. Do not rename
+the extension or manually alter the file.
+
+3. CREATE THE PROFILE
+In the importer, select the option to create a new profile (recommended).
+Name it Star Citizen - Steam Controller 2026, and keep v0.6 as the config name.
+Alternatively, import as a new config into an existing Star Citizen profile,
+provided you do not overwrite your current configuration.
+Click Import. The imported profile should now appear in reWASD.
+Importing is not the same as applying a config.
+
+4. SELECT AND APPLY
+Choose the imported v0.6 config in the profile/config list.
+In the lower-left device selector, confirm the physical Steam Controller is
+selected. Inspect the Gamepad mappings and available Shift layers.
+Click Apply. If prompted for a device/slot, select the Steam Controller and
+a suitable slot for this config; do not overwrite an unrelated active slot.
+Verify that reWASD displays Remap is ON for the selected controller.
+Keep the output device settings included in the profile for the baseline test;
+do not force a different virtual controller type or change global device groups.
+
+5. DESKTOP TEST BEFORE THE GAME
+- Move a finger on the left touchpad; the Windows cursor should move.
+- Test the right touchpad wheel in a scrollable window.
+- Verify LB, RB and View initiate temporary layers and return on release.
+- Check the right-pad role selection and return to Main using the layer map.
+  Hold right-pad LEFT to enter industrial roles, RIGHT for UI.
+  In industrial layers LEFT returns to Main and RIGHT alternates roles.
+  In UI/camera RIGHT returns to Main and LEFT alternates roles.
+- Controller-Guide.html contains the existing control reference. The profile
+  is a test baseline: modifier behaviour, role switching, speed limiter access
+  and rear-button duplication must be verified. Do not assume a layer works.
+
+6. STAR CITIZEN
+Only after the desktop checks, launch Star Citizen and try a safe free-flight
+or practice environment. No game XML import or reset is needed. The profile
+uses the existing SC keyboard/mouse and gamepad bindings. If your game has
+custom keyboard binds, verify the relevant actions rather than resetting them.
+If Steam Input or another mapper is also processing this same controller,
+disable overlapping remapping for the controller and retest. This does not
+mean changing the independent HOSAS setup.
+
+7. TURN IT OFF / RESTORE
+In reWASD click Remap is ON to turn off the selected controller mapping;
+verify Remap is OFF. If needed, choose your previous config and Apply it.
+If a test fails, stop and record the reWASD version, controller connection,
+active device, active config/slot, layer and the control that failed.
+Do not reset Star Citizen or delete unrelated reWASD profiles.
+
+OFFICIAL REFERENCES
+reWASD import: https://help.rewasd.com/basic-functions/miscellaneous-features.html
+Selecting and applying: https://help.rewasd.com/how-to-remap/controller.html
+Controller support: https://www.rewasd.com/releases/release-9.5.0
+Troubleshooting: https://help.rewasd.com/faq/troubleshooting.html
+
+This is a documentation-only update. The original v0.6 .rewasd profile,
+installer and visual guide remain unchanged. Known hardware issues are
+pending a revised mapping; this guide has not been tested live on your PC.
