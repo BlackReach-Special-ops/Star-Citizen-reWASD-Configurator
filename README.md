@@ -1,4 +1,6 @@
-# Steam Controller 2026 — Star Citizen
+# Star Citizen reWASD Configurator
+
+**Steam Controller (2026) edition**
 
 A dedicated configuration for the **Steam Controller (2026)**, **requiring reWASD**. Designed for desktop and VR gameplay with flight, FPS, vehicles, industrial gameplay and general interaction. This is a standalone controller project; it does not require HOSAS, JoyToKey, Joystick Gremlin, vJoy or HidHide.
 
