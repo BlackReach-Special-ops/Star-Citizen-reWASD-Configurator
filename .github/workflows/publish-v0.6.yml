@@ -1,0 +1,57 @@
+name: Validate and publish original v0.6 test release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v0.6.yml'
+      - 'release/original-v0.6.zip.b64'
+      - 'SC5-SteamController-v0.6.rewasd'
+      - 'Controller-Guide.html'
+      - 'Setup.cmd'
+      - 'START HERE.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate exact preserved archive and profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          base64 -d release/original-v0.6.zip.b64 > dist/SC5-SteamController-v0.6.zip
+          echo '5b412f5231044cc9dd4dbac016ef1af91a99067e2b9f1358bf48e72fef43be97  dist/SC5-SteamController-v0.6.zip' | sha256sum -c -
+          python - <<'PY'
+          import pathlib, zipfile, json, hashlib
+          p=pathlib.Path('.')
+          with zipfile.ZipFile('dist/SC5-SteamController-v0.6.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert names == {'SC5-SteamController-v0.6.rewasd','Controller-Guide.html','Setup.cmd','START HERE.txt'}
+              for n in names:
+                  assert z.read(n) == (p/n).read_bytes(), n
+                  print(n, hashlib.sha256(z.read(n)).hexdigest())
+          profile=json.loads((p/'SC5-SteamController-v0.6.rewasd').read_text())
+          assert profile['schemaVersion']==3 and profile['appVersion']=='9.6.0'
+          assert len(profile['mappings'])==540 and len(profile['shifts'])==7
+          assert profile['devices']['hardware'][0]['default']['touchpads'][0]['mode']=='analog'
+          print('PASS: original archive and all four files match; JSON shape preserved. No hardware or game validation.')
+          PY
+          (cd dist && sha256sum SC5-SteamController-v0.6.zip > SC5-SteamController-v0.6.zip.sha256)
+      - name: Publish test prerelease, never overwrite existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v0.6-rc
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Existing release will not be replaced.'
+            exit 0
+          fi
+          gh release create "$tag" dist/SC5-SteamController-v0.6.zip dist/SC5-SteamController-v0.6.zip.sha256 --target "$GITHUB_SHA" --prerelease --title "Steam Controller 2026 — Star Citizen v0.6 test baseline" --notes "Requires reWASD. This is the original v0.6 package, byte-for-byte unchanged. Initial hardware testing identified the speed limiter accessibility, modifier behavior and rear-button duplication as areas for review. No revised mapping has been applied. Extract all files and run Setup.cmd or import the .rewasd file manually. This is a Steam Controller-only project, independent of HOSAS. Static archive integrity verified; functionality remains under test."

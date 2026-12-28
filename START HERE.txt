@@ -1,0 +1,9 @@
+BLACKREACH — STAR CITIZEN 5.0 STEAM CONTROLLER v0.6
+Extract ALL files. Run Setup.cmd or import the .rewasd directly as a new configuration.
+Apply to Steam (2026) only. Do not import a game XML or change the VKBs.
+Read Controller-Guide.html for the layer map and short desktop test.
+Left pad mouse; right pad up/down wheel. LB/RB/View hold temporary layers.
+Hold right-pad LEFT briefly for mining; RIGHT for UI. Release to work normally.
+In mining/salvage hold LEFT to return Main; RIGHT switches industrial layers.
+In UI/camera hold RIGHT to return Main; LEFT switches UI/camera.
+Static validation passed; physical reWASD and SC testing required.
