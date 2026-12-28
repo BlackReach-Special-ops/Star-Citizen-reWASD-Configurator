@@ -5,7 +5,7 @@
 A dedicated configuration for the **Steam Controller (2026)**, **requiring reWASD**. Designed for desktop and VR gameplay with flight, FPS, vehicles, industrial gameplay and general interaction. This is a standalone controller project; it does not require HOSAS, JoyToKey, Joystick Gremlin, vJoy or HidHide.
 
 ## v0.6 test baseline
-[Releases and downloads](https://github.com/BlackReach-Special-ops/Steam-Controller-2026/releases/tag/v0.6-rc)
+[Releases and downloads](https://github.com/BlackReach-Special-ops/Star-Citizen-reWASD-Configurator/releases/tag/v0.6-rc)
 
 This is the original December 2026 v0.6 profile, published unchanged for testing. It targets Star Citizen Alpha 5.0 and was generated using reWASD profile schema 3 / app version 9.6.0. Exact minimum reWASD version and feature entitlements have not been independently verified.
 
