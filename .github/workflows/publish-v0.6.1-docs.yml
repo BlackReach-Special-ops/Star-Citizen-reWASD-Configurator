@@ -1,0 +1,58 @@
+name: Publish v0.6.1 instruction pack
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v0.6.1-docs.yml'
+      - 'docs/IMPORT-REWASD.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Repackage with updated instructions only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          base64 -d release/original-v0.6.zip.b64 > dist/original.zip
+          echo '5b412f5231044cc9dd4dbac016ef1af91a99067e2b9f1358bf48e72fef43be97  dist/original.zip' | sha256sum -c -
+          python - <<'PY'
+          import pathlib, zipfile, hashlib
+          guide=pathlib.Path('docs/IMPORT-REWASD.txt').read_bytes()
+          assert b'Click Import' in guide and b'Click Apply' in guide and b'Remap is ON' in guide
+          with zipfile.ZipFile('dist/original.zip') as old, zipfile.ZipFile('dist/SC5-SteamController-v0.6.1-Instruction-Pack.zip','w',compression=zipfile.ZIP_DEFLATED) as new:
+              assert old.testzip() is None
+              for info in old.infolist():
+                  assert old.read(info.filename)==pathlib.Path(info.filename).read_bytes()
+                  body=guide if info.filename=='START HERE.txt' else old.read(info.filename)
+                  new.writestr(info,body)
+          with zipfile.ZipFile('dist/original.zip') as old, zipfile.ZipFile('dist/SC5-SteamController-v0.6.1-Instruction-Pack.zip') as new:
+              assert new.testzip() is None and set(old.namelist())==set(new.namelist())
+              for name in old.namelist():
+                  if name=='START HERE.txt':
+                      assert new.read(name)==guide and new.read(name)!=old.read(name)
+                  else:
+                      assert old.read(name)==new.read(name)
+                      print('Unchanged:',name,hashlib.sha256(new.read(name)).hexdigest())
+              assert hashlib.sha256(new.read('SC5-SteamController-v0.6.rewasd')).hexdigest()=='4dbb102032c8814f752eb4702a352f05ed891b2aafff89bdd9283fa95a74852f'
+          print('PASS: only START HERE.txt changed; profile, mapping guide and setup byte-identical.')
+          PY
+          (cd dist && sha256sum SC5-SteamController-v0.6.1-Instruction-Pack.zip > SC5-SteamController-v0.6.1-Instruction-Pack.zip.sha256)
+      - name: Publish instruction-only prerelease without overwriting prior releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v0.6.1-docs
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Existing release is not overwritten.'
+            exit 0
+          fi
+          gh release create "$tag" dist/SC5-SteamController-v0.6.1-Instruction-Pack.zip dist/SC5-SteamController-v0.6.1-Instruction-Pack.zip.sha256 --target "$GITHUB_SHA" --prerelease --title "v0.6.1 — reWASD instruction pack (unchanged v0.6 mapping)" --notes "Documentation-only update. Requires reWASD. Expanded START HERE.txt covers installing reWASD, importing a new profile, selecting the controller, applying the configuration, desktop checks and reverting. Original .rewasd mapping, visual guide and Setup.cmd are byte-for-byte unchanged. Reported modifier, speed limiter and rear-button issues remain under review."
